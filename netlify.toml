@@ -2,6 +2,9 @@
   command = "ng build"
   publish = "dist/manikandaraja-portfolio/browser"
 
+[build.environment]
+  NETLIFY_SKIP_PLUGIN_ANGULAR_RUNTIME = "true"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
