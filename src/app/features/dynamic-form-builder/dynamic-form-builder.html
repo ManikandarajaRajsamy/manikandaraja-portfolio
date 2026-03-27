@@ -1,0 +1,235 @@
+<section class="tool-page">
+  <div class="page-section">
+    <div class="tool-hero glass-card">
+      <div class="hero-badge">Demo</div>
+      <h1>Dynamic Form Builder</h1>
+      <p>
+        Build dynamic forms with configurable fields and validations using Angular
+        reactive forms.
+      </p>
+    </div>
+
+    <div class="feature-strip">
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Dynamic field generation</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Custom validations</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Reusable form components</p>
+      </div>
+    </div>
+
+    <div class="builder-layout">
+      <div class="glass-card builder-card">
+        <div class="section-header">
+          <div>
+            <h2>Add New Field</h2>
+            <p class="section-subtext">
+              Configure a form field and add it to the preview form.
+            </p>
+          </div>
+        </div>
+
+        <form [formGroup]="fieldBuilderForm" (ngSubmit)="addField()" class="builder-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="label">Field Label</label>
+              <input id="label" type="text" formControlName="label" placeholder="Enter field label" />
+            </div>
+
+            <div class="form-group">
+              <label for="key">Field Key</label>
+              <input id="key" type="text" formControlName="key" placeholder="Enter field key" />
+              @if (builderControls.key.touched && builderControls.key.errors?.['duplicate']) {
+                <small>Field key already exists.</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="type">Field Type</label>
+              <select id="type" formControlName="type">
+                @for (type of availableFieldTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="placeholder">Placeholder</label>
+              <input
+                id="placeholder"
+                type="text"
+                formControlName="placeholder"
+                placeholder="Enter placeholder"
+              />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="minLength">Min Length</label>
+              <input
+                id="minLength"
+                type="number"
+                formControlName="minLength"
+                placeholder="Optional"
+              />
+            </div>
+
+            <div class="form-group checkbox-holder">
+              <label class="checkbox-row">
+                <input type="checkbox" formControlName="required" />
+                <span>Required Field</span>
+              </label>
+            </div>
+          </div>
+
+          @if (needsOptions) {
+            <div class="form-group">
+              <label for="options">Options</label>
+              <input
+                id="options"
+                type="text"
+                formControlName="options"
+                placeholder="Option 1, Option 2, Option 3"
+              />
+            </div>
+          }
+
+          <button class="primary-btn submit-btn" type="submit">
+            Add Field
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-card fields-card">
+        <div class="section-header">
+          <div>
+            <h2>Configured Fields</h2>
+            <p class="section-subtext">
+              Current field list used to generate the dynamic form.
+            </p>
+          </div>
+        </div>
+
+        <div class="field-list">
+          @for (field of fields; track field.id) {
+            <div class="field-item">
+              <div class="field-meta">
+                <h3>{{ field.label }}</h3>
+                <p>{{ field.type }} • {{ field.key }}</p>
+              </div>
+
+              <button type="button" class="remove-btn" (click)="removeField(field.id)">
+                Remove
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card preview-card">
+      <div class="section-header">
+        <div>
+          <h2>Dynamic Form Preview</h2>
+          <p class="section-subtext">
+            This form is generated from the field configuration above.
+          </p>
+        </div>
+
+        <button type="button" class="text-btn" (click)="resetPreviewForm()">
+          Reset
+        </button>
+      </div>
+
+      <form [formGroup]="previewForm" (ngSubmit)="submitPreviewForm()" class="preview-form">
+        <div class="preview-grid">
+          @for (field of fields; track field.id) {
+            <div class="form-group">
+              <label [for]="field.key">
+                {{ field.label }}
+                @if (field.required) {
+                  <span class="required-mark">*</span>
+                }
+              </label>
+
+              @if (field.type === 'text' || field.type === 'email' || field.type === 'number') {
+                <input
+                  [id]="field.key"
+                  [type]="field.type"
+                  [formControlName]="field.key"
+                  [placeholder]="field.placeholder"
+                />
+              }
+
+              @if (field.type === 'textarea') {
+                <textarea
+                  [id]="field.key"
+                  rows="4"
+                  [formControlName]="field.key"
+                  [placeholder]="field.placeholder"
+                ></textarea>
+              }
+
+              @if (field.type === 'select') {
+                <select [id]="field.key" [formControlName]="field.key">
+                  <option value="">Select an option</option>
+                  @for (option of field.options || []; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+              }
+
+              @if (showFieldError(field.key)) {
+                <small>
+                  @if (previewForm.get(field.key)?.errors?.['required']) {
+                    This field is required.
+                  } @else if (previewForm.get(field.key)?.errors?.['email']) {
+                    Please enter a valid email.
+                  } @else if (previewForm.get(field.key)?.errors?.['minlength']) {
+                    Minimum length not met.
+                  }
+                </small>
+              }
+            </div>
+          }
+        </div>
+
+        <button class="primary-btn submit-btn" type="submit">
+          Submit Form
+        </button>
+      </form>
+    </div>
+
+    <div class="glass-card output-card">
+      <div class="section-header">
+        <div>
+          <h2>Form Output</h2>
+          <p class="section-subtext">
+            Submitted form values are shown here.
+          </p>
+        </div>
+      </div>
+
+      @if (formOutput) {
+        <pre class="output-box">{{ formOutput | json }}</pre>
+      } @else {
+        <div class="empty-state">
+          <div class="empty-icon">🧩</div>
+          <p class="empty-title">No output yet</p>
+          <p class="empty-text">Submit the generated form to see the output.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

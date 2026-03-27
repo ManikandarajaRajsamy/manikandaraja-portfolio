@@ -1,0 +1,140 @@
+<section class="tool-page">
+  <div class="page-section">
+    <div class="tool-hero glass-card">
+      <div class="hero-badge">Utility Tool</div>
+      <h1>Text Improver</h1>
+      <p>
+        Improve raw text into cleaner, more professional, and interview-friendly
+        content. Useful for self-introduction, project explanation, resume
+        content, and HR answers.
+      </p>
+    </div>
+
+    <div class="feature-strip">
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Improves grammar and readability</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Makes answers more professional</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Useful for resume and interview preparation</p>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <div class="glass-card form-card">
+        <div class="section-header">
+          <div>
+            <h2>Enter Raw Text</h2>
+            <p class="section-subtext">
+              Paste your text and choose how you want it to be improved.
+            </p>
+          </div>
+
+          <button type="button" class="text-btn" (click)="clear()">Clear</button>
+        </div>
+
+        <div class="sample-list">
+          @for (sample of sampleInputs; track sample) {
+            <button type="button" class="chip" (click)="useSample(sample)">
+              {{ sample }}
+            </button>
+          }
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="improveText()">
+          <div class="form-group">
+            <label for="inputText">Raw Text</label>
+
+            <textarea
+              id="inputText"
+              rows="8"
+              formControlName="inputText"
+              placeholder="Type or paste your raw text here..."
+            ></textarea>
+
+            @if (showError) {
+              <small>
+                @if (inputControl?.errors?.['required']) {
+                  Text is required.
+                } @else if (inputControl?.errors?.['whitespace']) {
+                  Text cannot contain only spaces.
+                } @else {
+                  Minimum 15 characters required.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="mode">Improvement Type</label>
+
+            <select id="mode" formControlName="mode">
+              @for (mode of modes; track mode.value) {
+                <option [value]="mode.value">{{ mode.label }}</option>
+              }
+            </select>
+          </div>
+
+          <button
+            class="primary-btn submit-btn"
+            type="submit"
+            [disabled]="form.invalid"
+          >
+            Improve Text
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-card output-card">
+        <div class="section-header">
+          <div>
+            <h2>Improved Text</h2>
+            <p class="section-subtext">
+              Your polished version will appear here instantly.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="text-btn"
+            (click)="copy()"
+            [disabled]="!improvedText"
+          >
+            {{ copied ? 'Copied' : 'Copy' }}
+          </button>
+        </div>
+
+        @if (improvedText) {
+          <div class="answer-wrapper">
+            <pre class="answer-box">{{ improvedText }}</pre>
+          </div>
+        } @else {
+          <div class="empty-state">
+            <div class="empty-icon">✨</div>
+            <p class="empty-title">No improved text yet</p>
+            <p class="empty-text">
+              Enter some raw text and click Improve Text.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="tech-stack glass-card">
+      <h3>Built With</h3>
+      <div class="stack-list">
+        <span>Angular</span>
+        <span>TypeScript</span>
+        <span>Reactive Forms</span>
+        <span>SCSS</span>
+      </div>
+    </div>
+  </div>
+</section>

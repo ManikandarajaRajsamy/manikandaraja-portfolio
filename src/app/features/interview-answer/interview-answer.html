@@ -1,0 +1,104 @@
+<section class="tool-page">
+  <div class="page-section">
+    <div class="tool-hero glass-card">
+      <div class="hero-badge">AI Tool</div>
+      <h1>Interview Answer Generator</h1>
+      <p>
+        Generate technical answers for Angular interview questions with a clean
+        and interview-friendly structure.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <div class="glass-card form-card">
+        <div class="section-header">
+          <div>
+            <h2>Enter Question</h2>
+            <p class="section-subtext">
+              Type your technical interview question or use one of the sample prompts.
+            </p>
+          </div>
+
+          <button type="button" class="text-btn" (click)="clear()">
+            Clear
+          </button>
+        </div>
+
+        <div class="sample-list">
+          @for (q of sampleQuestions; track q) {
+            <button type="button" class="chip" (click)="useSample(q)">
+              {{ q }}
+            </button>
+          }
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="generate()">
+          <div class="form-group">
+            <label for="question">Interview Question</label>
+
+            <textarea
+              id="question"
+              rows="7"
+              formControlName="question"
+              placeholder="Type your technical question..."
+            ></textarea>
+
+            @if (showError) {
+              <small>
+                @if (questionControl?.errors?.['required']) {
+                  Question is required.
+                } @else if (questionControl?.errors?.['whitespace']) {
+                  Question cannot contain only spaces.
+                } @else {
+                  Minimum 10 characters required.
+                }
+              </small>
+            }
+          </div>
+
+          <button
+            class="primary-btn submit-btn"
+            type="submit"
+            [disabled]="form.invalid || loading"
+          >
+            {{ loading ? 'Generating...' : 'Generate Answer' }}
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-card output-card">
+        <div class="section-header">
+          <div>
+            <h2>Answer</h2>
+            <p class="section-subtext">
+              Your generated interview answer will appear here instantly.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="text-btn"
+            (click)="copy()"
+            [disabled]="!generatedAnswer"
+          >
+            {{ copied ? 'Copied' : 'Copy' }}
+          </button>
+        </div>
+
+        @if (generatedAnswer) {
+          <div class="answer-wrapper">
+            <pre class="answer-box">{{ generatedAnswer }}</pre>
+          </div>
+        } @else {
+          <div class="empty-state">
+            <div class="empty-icon">💡</div>
+            <p class="empty-title">No answer generated yet</p>
+            <p class="empty-text">
+              Enter a technical question and click Generate Answer.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

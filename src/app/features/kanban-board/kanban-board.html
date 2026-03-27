@@ -1,0 +1,164 @@
+<section class="tool-page">
+  <div class="page-section">
+    <div class="tool-hero glass-card">
+      <div class="hero-badge">Demo</div>
+      <h1>Kanban Task Board</h1>
+      <p>
+        A drag-and-drop task management board for organizing tasks visually
+        using Angular CDK DragDrop and local state management.
+      </p>
+    </div>
+
+    <div class="feature-strip">
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Task grouping (Todo, Doing, Done)</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Drag and drop UI</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <span class="feature-icon">✓</span>
+        <p>Local state management</p>
+      </div>
+    </div>
+
+    <div class="top-grid">
+      <div class="glass-card add-task-card">
+        <div class="section-header">
+          <div>
+            <h2>Add New Task</h2>
+            <p class="section-subtext">
+              Create a task and place it into the board.
+            </p>
+          </div>
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="addTask()" class="task-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="title">Task Title</label>
+              <input
+                id="title"
+                type="text"
+                formControlName="title"
+                placeholder="Enter task title"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="assignee">Assignee</label>
+              <input
+                id="assignee"
+                type="text"
+                formControlName="assignee"
+                placeholder="Enter assignee name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              rows="4"
+              formControlName="description"
+              placeholder="Enter task description"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" formControlName="priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <button class="primary-btn submit-btn" type="submit">
+            Add Task
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-card board-summary-card">
+        <div class="section-header">
+          <div>
+            <h2>Board Summary</h2>
+            <p class="section-subtext">
+              Quick overview of your task board.
+            </p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <strong>{{ totalTasks }}</strong>
+            <span>Total Tasks</span>
+          </div>
+
+          @for (column of columns; track column.id) {
+            <div class="summary-item">
+              <strong>{{ column.tasks.length }}</strong>
+              <span>{{ column.title }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="board-grid">
+      @for (column of columns; track column.id) {
+        <div class="glass-card board-column">
+          <div class="column-header">
+            <h3>{{ column.title }}</h3>
+            <span class="count-badge">{{ column.tasks.length }}</span>
+          </div>
+
+          <div
+            cdkDropList
+            [id]="column.id"
+            [cdkDropListData]="column.tasks"
+            [cdkDropListConnectedTo]="connectedDropLists"
+            class="task-list"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (task of column.tasks; track task.id) {
+              <div class="task-card" cdkDrag>
+                <div class="task-top">
+                  <h4>{{ task.title }}</h4>
+                  <button
+                    type="button"
+                    class="remove-btn"
+                    (click)="removeTask(column.id, task.id)"
+                  >
+                    Remove
+                  </button>
+                </div>
+
+                <p class="task-description">{{ task.description }}</p>
+
+                <div class="task-meta">
+                  <span class="priority-badge" [class]="getPriorityClass(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                  <span class="assignee">{{ task.assignee }}</span>
+                </div>
+              </div>
+            }
+
+            @if (!column.tasks.length) {
+              <div class="empty-drop-zone">
+                Drop tasks here
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

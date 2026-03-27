@@ -1,0 +1,120 @@
+<section class="experience-section">
+  <div class="page-section">
+    <div class="section-header">
+      <span class="pill">Work Experience</span>
+      <h2 class="section-title">Professional experience building enterprise Angular applications</h2>
+      <p class="section-subtitle">
+        I have been working in enterprise front-end development, building scalable
+        Angular applications, reusable UI modules, AI-integrated features, and
+        business-focused workflows with strong emphasis on usability, performance,
+        and maintainability.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      @for (item of stats; track item.label) {
+        <div class="glass-card stat-card">
+          <h3>{{ item.value }}</h3>
+          <p>{{ item.label }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="experience-layout">
+      <div class="main-column">
+        <div class="glass-card experience-card">
+          <div class="experience-header">
+            <div class="header-content">
+              <p class="role-label">Current Role</p>
+              <h3>{{ overview.role }}</h3>
+              <h4>{{ overview.company }}</h4>
+            </div>
+
+            <span class="period-badge">{{ overview.period }}</span>
+          </div>
+
+          <p class="experience-summary">
+            {{ overview.summary }}
+          </p>
+
+          <div class="achievement-list">
+            @for (item of achievements; track item) {
+              <div class="achievement-item">
+                <span class="bullet">•</span>
+                <p>{{ item }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="projects-block">
+          <div class="block-heading">
+            <h3>Project Experience</h3>
+            <p>Key enterprise applications and contribution areas from my experience.</p>
+          </div>
+
+          <div class="project-timeline">
+            @for (project of projectExperience; track project.title) {
+              <div class="glass-card project-card">
+                <div class="project-top">
+                  <div class="project-top-content">
+                    <h4>{{ project.title }}</h4>
+                    <p class="project-period">{{ project.period }}</p>
+                    <p class="project-description">{{ project.description }}</p>
+                  </div>
+                </div>
+
+                <div class="project-points">
+                  @for (point of project.points; track point) {
+                    <div class="project-point">
+                      <span class="check">✓</span>
+                      <p>{{ point }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <!-- <div class="glass-card impact-card">
+          <h3>Experience Highlights</h3>
+
+          <div class="mini-list">
+            <div class="mini-item">
+              <span>Role</span>
+              <strong>Angular Front-End Developer</strong>
+            </div>
+
+            <div class="mini-item">
+              <span>Company</span>
+              <strong>Accenture</strong>
+            </div>
+
+            <div class="mini-item">
+              <span>Focus</span>
+              <strong>Enterprise UI, Productivity Platforms, AI-integrated Apps</strong>
+            </div>
+
+            <div class="mini-item">
+              <span>Core Work</span>
+              <strong>Angular, TypeScript, RxJS, API Integration, Reusable UI</strong>
+            </div>
+          </div>
+        </div> -->
+
+        <div class="glass-card impact-card">
+          <h3>Impact Areas</h3>
+
+          <div class="impact-tags">
+            @for (item of impactAreas; track item) {
+              <span>{{ item }}</span>
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

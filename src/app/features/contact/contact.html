@@ -1,0 +1,111 @@
+<section class="contact-section">
+  <div class="page-section">
+    <div class="section-header">
+      <span class="pill">Contact</span>
+      <h2 class="section-title">Let’s connect and build something great</h2>
+      <p class="section-subtitle">
+        I’m open to Angular front-end opportunities, freelance work, and
+        professional collaborations. Feel free to reach out through the contact
+        details below or send a message using the form.
+      </p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="left-column">
+        <div class="glass-card info-card">
+          <h3>Get in Touch</h3>
+          <p>
+            Whether you have a job opportunity, project idea, or just want to
+            connect, I’d be happy to hear from you.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <span class="label">Email</span>
+              <a href="mailto:manikandanraja1204@gmail.com">
+                manikandanraja1204&#64;gmail.com
+              </a>
+            </div>
+
+            <div class="info-item">
+              <span class="label">Phone</span>
+              <a href="tel:+918825687662">+91 88256 87662</a>
+            </div>
+
+            <div class="info-item">
+              <span class="label">Location</span>
+              <p>Chennai / Madurai, Tamil Nadu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card links-card">
+          <h3>Professional Links</h3>
+
+          <div class="link-list">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+
+            <a href="https://manikandaraja.netlify.app" target="_blank" rel="noopener noreferrer">
+              Portfolio
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card form-card">
+        <h3>Send a Message</h3>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" formControlName="name" placeholder="Enter your name" />
+              @if (contactForm.get('name')?.touched && contactForm.get('name')?.invalid) {
+                <small>Name must be at least 3 characters.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" placeholder="Enter your email" />
+              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+                <small>Enter a valid email address.</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input id="subject" type="text" formControlName="subject" placeholder="Enter subject" />
+            @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid) {
+              <small>Subject must be at least 5 characters.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              rows="6"
+              formControlName="message"
+              placeholder="Write your message here"
+            ></textarea>
+            @if (contactForm.get('message')?.touched && contactForm.get('message')?.invalid) {
+              <small>Message must be at least 10 characters.</small>
+            }
+          </div>
+
+          <button class="primary-btn submit-btn" type="submit">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

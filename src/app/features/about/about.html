@@ -1,0 +1,58 @@
+<section class="about-section">
+  <div class="page-section">
+    <div class="section-header">
+      <span class="pill">About Me</span>
+      <h2 class="section-title">Crafting modern front-end experiences with Angular</h2>
+      <p class="section-subtitle">
+        I am an Angular developer with 3.5+ years of experience in building
+        scalable, reusable, and user-friendly web applications. My work mainly
+        focuses on front-end development, API integration, state management,
+        performance improvement, and delivering clean business solutions for
+        enterprise applications.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="glass-card about-main-card">
+        <h3>Who I Am</h3>
+        <p>
+          I currently work as a <strong>Custom Software Engineering Analyst</strong>
+          at <strong>Accenture</strong>. In my role, I convert UI designs into
+          working Angular applications, build reusable components, integrate APIs,
+          and improve the overall usability and performance of the application.
+        </p>
+
+        <p>
+          I enjoy creating clean interfaces, solving real-time development
+          challenges, and building applications that are both maintainable and
+          efficient. I also have experience working with
+          <strong>RxJS</strong>, <strong>NgRx</strong>, and AI-based feature
+          enhancements in enterprise projects.
+        </p>
+      </div>
+
+      <div class="glass-card about-side-card">
+        <h3>Core Strengths</h3>
+
+        <div class="strength-list">
+          @for (item of strengths; track item) {
+            <div class="strength-item">
+              <span class="dot"></span>
+              <p>{{ item }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      @for (item of summaryPoints; track item.title) {
+        <div class="glass-card summary-card">
+          <p class="summary-title">{{ item.title }}</p>
+          <h3>{{ item.value }}</h3>
+          <p class="summary-description">{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

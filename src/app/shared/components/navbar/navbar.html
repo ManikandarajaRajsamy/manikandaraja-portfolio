@@ -1,0 +1,32 @@
+<nav class="topbar">
+  <div class="container nav-wrapper">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      Manikandaraja
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [class.open]="isMenuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/skills" routerLinkActive="active" (click)="closeMenu()">Skills</a>
+      <a routerLink="/experience" routerLinkActive="active" (click)="closeMenu()">Experience</a>
+      <a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">Projects</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+    </div>
+  </div>
+
+  @if (isMenuOpen) {
+    <div class="mobile-overlay" (click)="closeMenu()"></div>
+  }
+</nav>

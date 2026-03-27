@@ -1,0 +1,50 @@
+<section class="projects-section">
+  <div class="page-section">
+    <div class="section-header">
+      <span class="pill">Projects</span>
+      <h2 class="section-title">Projects I built for interview preparation</h2>
+      <p class="section-subtitle">
+        These projects are focused on solving real interview-preparation problems.
+        They showcase my Angular skills in routing, component architecture,
+        reusable UI design, and building practical tools with clean user experience.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.id) {
+        <article class="glass-card project-card">
+          <div class="card-top">
+            <div>
+              <span class="status-badge">{{ project.status }}</span>
+              <h3>{{ project.title }}</h3>
+              <p class="subtitle">{{ project.subtitle }}</p>
+            </div>
+          </div>
+
+          <p class="description">
+            {{ project.description }}
+          </p>
+
+          <div class="feature-list">
+            @for (feature of project.features; track feature) {
+              <div class="feature-item">
+                <span class="check">✓</span>
+                <p>{{ feature }}</p>
+              </div>
+            }
+          </div>
+
+          <div class="tech-list">
+            @for (tech of project.techStack; track tech) {
+              <span class="tech-chip">{{ tech }}</span>
+            }
+          </div>
+
+          <a class="primary-btn project-btn" [routerLink]="project.route">
+            Open Project
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

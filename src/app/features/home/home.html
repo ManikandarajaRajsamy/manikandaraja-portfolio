@@ -1,0 +1,57 @@
+<section class="hero">
+  <div class="page-section hero-grid">
+    <div class="hero-content">
+      <span class="pill">Front-End Developer • Angular</span>
+
+      <h1>
+        Hi, I'm <span>Manikandaraja Rajsamy</span>
+      </h1>
+
+      <p class="intro">
+        I build modern, scalable, and user-friendly web applications using Angular,
+        TypeScript, RxJS, and NgRx. I focus on reusable components, clean UI,
+        API integration, performance, and real business features.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-btn" routerLink="/projects">View Projects</a>
+        <a class="secondary-btn" routerLink="/contact">Contact Me</a>
+      </div>
+
+      <div class="highlight-list">
+        @for (item of highlights; track item) {
+          <div class="highlight-item glass-card">
+            {{ item }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="hero-card glass-card">
+      <p class="mini-title">Quick Profile</p>
+      <h3>Custom Software Engineering Analyst</h3>
+      <p class="company">Accenture • Chennai</p>
+
+      <div class="stats">
+        <div class="stat-box">
+          <strong>3.5+</strong>
+          <span>Years Experience</span>
+        </div>
+        <div class="stat-box">
+          <strong>175+</strong>
+          <span>User Stories Delivered</span>
+        </div>
+        <div class="stat-box">
+          <strong>3</strong>
+          <span>Enterprise Apps</span>
+        </div>
+      </div>
+
+      <div class="skill-pills">
+        @for (skill of skills; track skill) {
+          <span>{{ skill }}</span>
+        }
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+<section class="skills-section">
+  <div class="page-section">
+    <div class="section-header">
+      <span class="pill">Technical Skills</span>
+      <h2 class="section-title">Skills, tools, and technologies I use to build modern web applications</h2>
+      <p class="section-subtitle">
+        My technical experience is centered around Angular front-end development,
+        reusable component architecture, API integration, reactive programming,
+        state management, and building enterprise-grade user interfaces with clean
+        and scalable code.
+      </p>
+    </div>
+
+    <div class="highlights-grid">
+      @for (item of highlights; track item.label) {
+        <div class="glass-card highlight-card">
+          <h3>{{ item.value }}</h3>
+          <h4>{{ item.label }}</h4>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="skills-layout">
+      <div class="skills-main">
+        <div class="skills-grid">
+          @for (category of skillCategories; track category.title) {
+            <div class="glass-card skill-card">
+              <div class="card-header">
+                <span class="icon">{{ category.icon }}</span>
+                <div>
+                  <h3>{{ category.title }}</h3>
+                  <p>{{ category.description }}</p>
+                </div>
+              </div>
+
+              <div class="skill-list">
+                @for (skill of category.items; track skill) {
+                  <span class="skill-chip">{{ skill }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <aside class="skills-side">
+        <div class="glass-card strengths-card">
+          <h3>What I Do Best</h3>
+
+          <div class="strength-list">
+            @for (item of strengths; track item) {
+              <div class="strength-item">
+                <span class="check">✓</span>
+                <p>{{ item }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="workflow-section">
+      <div class="workflow-header">
+        <h3>How I Work</h3>
+        <p>
+          My development approach usually follows a clear process from requirement
+          understanding to final delivery.
+        </p>
+      </div>
+
+      <div class="workflow-grid">
+        @for (step of workflowSteps; track step.title; let i = $index) {
+          <div class="glass-card workflow-card">
+            <div class="step-number">0{{ i + 1 }}</div>
+            <h4>{{ step.title }}</h4>
+            <p>{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

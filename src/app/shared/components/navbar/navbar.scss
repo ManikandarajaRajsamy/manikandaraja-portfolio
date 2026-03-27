@@ -1,0 +1,123 @@
+:host {
+    display: block;
+}
+
+/* HEADER */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(16px);
+    background: rgba(15, 23, 42, 0.75);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* CONTAINER */
+.container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+/* NAV WRAPPER */
+.nav-wrapper {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* BRAND */
+.brand {
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+
+    a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+
+        &:hover,
+        &.active {
+            color: #38bdf8;
+        }
+    }
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(15, 23, 42, 0.7);
+    cursor: pointer;
+
+    span {
+        width: 20px;
+        height: 2px;
+        background: #f8fafc;
+    }
+}
+
+/* OVERLAY */
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.6);
+    z-index: 900;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .nav-wrapper {
+        flex-direction: row;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+
+        a {
+            padding: 14px 12px;
+            border-radius: 10px;
+        }
+
+        a:hover,
+        a.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+        }
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+}
